@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/app/notes/filter/[...slug]/error.module.css [app-ssr] (css module)"],"sourcesContent":["__turbopack_context__.v({\n  \"button\": \"error-module__hn8_xa__button\",\n  \"fadeIn\": \"error-module__hn8_xa__fadeIn\",\n  \"pulse\": \"error-module__hn8_xa__pulse\",\n  \"text\": \"error-module__hn8_xa__text\",\n});\n"],"names":[],"mappings":"AAAA;AACA;AACA;AACA;AACA;AACA"}},
+    {"offset": {"line": 13, "column": 0}, "map": {"version":3,"sources":["file:///Users/kristy/08-zustand/app/notes/filter/%5B...slug%5D/error.tsx"],"sourcesContent":["'use client';\n\nimport css from './error.module.css';\n\ninterface Props {\n  error: Error & { digest?: string };\n  reset: () => void;\n}\n\nconst Error = ({ error, reset }: Props) => {\n  return (\n    <>\n      <div className={css.container}>\n        <p className={css.text} role=\"alert\">\n          Could not fetch the list of notes. {error.message}\n        </p>\n        <button className={css.button} onClick={reset}>\n          <b>Try again</b>\n        </button>\n      </div>\n    </>\n  );\n};\n\nexport default Error;"],"names":[],"mappings":";;;;;AAEA;AAFA;;;AASA,MAAM,QAAQ,CAAC,EAAE,KAAK,EAAE,KAAK,EAAS;IACpC,qBACE;kBACE,cAAA,8OAAC;YAAI,WAAW,wKAAG,CAAC,SAAS;;8BAC3B,8OAAC;oBAAE,WAAW,wKAAG,CAAC,IAAI;oBAAE,MAAK;;wBAAQ;wBACC,MAAM,OAAO;;;;;;;8BAEnD,8OAAC;oBAAO,WAAW,wKAAG,CAAC,MAAM;oBAAE,SAAS;8BACtC,cAAA,8OAAC;kCAAE;;;;;;;;;;;;;;;;;;AAKb;uCAEe"}}]
+}

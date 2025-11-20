@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///Users/kristy/08-zustand/components/TanStackProvider/TanStackProvider.tsx"],"sourcesContent":["'use client';\n\nimport { useState } from 'react';\nimport { QueryClient, QueryClientProvider } from '@tanstack/react-query';\n\ntype Props = {\n  children: React.ReactNode;\n};\n\nconst TanStackProvider = ({ children }: Props) => {\n  const [queryClient] = useState(() => new QueryClient());\n\n  return (\n    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>\n  );\n};\n\nexport default TanStackProvider;"],"names":[],"mappings":";;;;;AAEA;AACA;AAAA;;;AAHA;;;AASA,MAAM,mBAAmB,CAAC,EAAE,QAAQ,EAAS;;IAC3C,MAAM,CAAC,YAAY,GAAG,IAAA,yKAAQ;qCAAC,IAAM,IAAI,+LAAW;;IAEpD,qBACE,6LAAC,gNAAmB;QAAC,QAAQ;kBAAc;;;;;;AAE/C;GANM;KAAA;uCAQS"}}]
+}

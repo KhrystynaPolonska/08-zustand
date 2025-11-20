@@ -1,0 +1,61 @@
+/* [project]/app/notes/filter/[...slug]/error.module.css [app-client] (css) */
+.error-module__hn8_xa__text {
+  color: #fff;
+  text-align: center;
+  letter-spacing: .3px;
+  background: linear-gradient(135deg, #ff4d4f, #d9363e);
+  border: 1px solid #fff3;
+  border-radius: 12px;
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: transform .2s;
+  animation: .3s error-module__hn8_xa__fadeIn, 1.2s ease-in-out infinite alternate error-module__hn8_xa__pulse;
+  box-shadow: 0 4px 12px #ff4d4f4d;
+}
+
+.error-module__hn8_xa__text:hover {
+  transform: translateY(-2px);
+}
+
+.error-module__hn8_xa__button {
+  color: #fff;
+  cursor: pointer;
+  background-color: #dc3545;
+  border: none;
+  border-radius: 4px;
+  align-self: flex-end;
+  padding: 6px 12px;
+  font-size: 14px;
+  transition: background-color .2s;
+}
+
+.error-module__hn8_xa__button:hover {
+  background-color: #bb2d3b;
+}
+
+@keyframes error-module__hn8_xa__fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes error-module__hn8_xa__pulse {
+  from {
+    box-shadow: 0 0 8px #ff4d4f4d;
+  }
+
+  to {
+    box-shadow: 0 0 16px #ff4d4f80;
+  }
+}
+
+/*# sourceMappingURL=app_notes_filter_%5B___slug%5D_error_module_0684c353.css.map*/

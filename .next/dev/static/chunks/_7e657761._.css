@@ -1,0 +1,136 @@
+/* [project]/components/Header/Header.module.css [app-client] (css) */
+.Header-module__arFiJq__header {
+  color: #fff;
+  background-color: #333;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  display: flex;
+}
+
+.Header-module__arFiJq__header a {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.Header-module__arFiJq__header a:hover {
+  color: #ddd;
+}
+
+.Header-module__arFiJq__navigation {
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  display: flex;
+}
+
+.Header-module__arFiJq__navigation li a {
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.Header-module__arFiJq__navigation li a:hover {
+  color: #ddd;
+}
+
+/* [project]/components/Footer/Footer.module.css [app-client] (css) */
+.Footer-module__rnk_JG__footer {
+  text-align: center;
+  color: #555;
+  background-color: #f0f0f0;
+  border-top: 1px solid #ddd;
+  padding: 20px;
+  font-size: 14px;
+}
+
+.Footer-module__rnk_JG__wrap {
+  justify-content: center;
+  gap: 20px;
+  display: flex;
+}
+
+.Footer-module__rnk_JG__footer a {
+  color: #226ec5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.Footer-module__rnk_JG__footer a:hover {
+  text-decoration: underline;
+}
+
+/* [project]/app/globals.css [app-client] (css) */
+body {
+  background-color: #f8f9fa;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Helvetica Neue, sans-serif;
+  display: flex;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: currentColor;
+  outline: none;
+  text-decoration: none;
+}
+
+button {
+  color: currentColor;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+svg {
+  display: block;
+}
+
+.visually-hidden {
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  border: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  position: absolute;
+  overflow: hidden;
+}
+
+/*# sourceMappingURL=_7e657761._.css.map*/

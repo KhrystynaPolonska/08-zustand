@@ -1,0 +1,68 @@
+[00:00:01.011] Server  LOG      ✓ Ready in 753ms
+[00:00:05.004] Server  ERROR    ⨯ ./app/layout.tsx:1:8
+Parsing ecmascript source code failed
+> 1 | тут ссылка на версель
+    |        ^^^^^^^^^^^^
+  2 | import type { Metadata } from 'next';
+  3 | import { Roboto } from 'next/font/google';
+  4 | import { Header, Footer, TanStackProvider } from '@/app/component';
+
+Expected ';', '}' or <eof>
+
+
+[00:00:05.732] Browser ERROR   uncaughtError: Error: ./app/layout.tsx:1:8
+Parsing ecmascript source code failed
+> 1 | тут ссылка на версель
+    |        ^^^^^^^^^^^^
+  2 | import type { Metadata } from 'next';
+  3 | import { Roboto } from 'next/font/google';
+  4 | import { Header, Footer, TanStackProvider } from '@/app/component';
+
+Expected ';', '}' or <eof>
+
+
+[00:00:05.905] Browser ERROR   ./app/layout.tsx:1:8
+Parsing ecmascript source code failed
+> 1 | тут ссылка на версель
+    |        ^^^^^^^^^^^^
+  2 | import type { Metadata } from 'next';
+  3 | import { Roboto } from 'next/font/google';
+  4 | import { Header, Footer, TanStackProvider } from '@/app/component';
+
+Expected ';', '}' or <eof>
+[00:00:06.221] Browser ERROR   ./app/layout.tsx:1:8
+Parsing ecmascript source code failed
+> 1 | тут ссылка на версель
+    |        ^^^^^^^^^^^^
+  2 | import type { Metadata } from 'next';
+  3 | import { Roboto } from 'next/font/google';
+  4 | import { Header, Footer, TanStackProvider } from '@/app/component';
+
+Expected ';', '}' or <eof>
+[00:12:15.259] Browser ERROR   ./app/layout.tsx:1:8
+Parsing ecmascript source code failed
+> 1 | тут ссылка на версель
+    |        ^^^^^^^^^^^^
+  2 | import type { Metadata } from 'next';
+  3 | import { Roboto } from 'next/font/google';
+  4 | import { Header, Footer, TanStackProvider } from '@/app/component';
+
+Expected ';', '}' or <eof>
+[00:12:20.025] Browser ERROR   ./app/layout.tsx:1:8
+Parsing ecmascript source code failed
+> 1 | тут ссылка на версель
+    |        ^^^^^^^^^^^^
+  2 | import type { Metadata } from 'next';
+  3 | import { Roboto } from 'next/font/google';
+  4 | import { Header, Footer, TanStackProvider } from '@/app/component';
+
+Expected ';', '}' or <eof>
+[00:12:20.025] Browser ERROR   ./app/layout.tsx:1:8
+Parsing ecmascript source code failed
+> 1 | тут ссылка на версель
+    |        ^^^^^^^^^^^^
+  2 | import type { Metadata } from 'next';
+  3 | import { Roboto } from 'next/font/google';
+  4 | import { Header, Footer, TanStackProvider } from '@/app/component';
+
+Expected ';', '}' or <eof>

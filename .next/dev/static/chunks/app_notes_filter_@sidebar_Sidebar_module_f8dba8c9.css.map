@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["file:///Users/kristy/08-zustand/app/notes/filter/%40sidebar/Sidebar.module.css"],"sourcesContent":["\n.menuList {\n    list-style-type: none;\n    margin: 0;\n    padding: 0;\n}\n\n.menuItem {\n    margin-bottom: 16px;\n}\n\n.menuLink {\n    text-decoration: none;\n    color: white;\n    font-size: 16px;\n    display: block;\n    padding: 8px 16px;\n    transition: background-color 0.3s ease;\n}\n\n.menuLink:hover {\n    background-color: #444;\n    color: #ddd;\n}\n"],"names":[],"mappings":"AACA;;;;;;AAMA;;;;AAIA;;;;;;;;;AASA"}}]
+}

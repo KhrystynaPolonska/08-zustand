@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/app/notes/filter/LayoutNotes.module.css [app-rsc] (css module)"],"sourcesContent":["__turbopack_context__.v({\n  \"container\": \"LayoutNotes-module__Eh5KMq__container\",\n  \"notesWrapper\": \"LayoutNotes-module__Eh5KMq__notesWrapper\",\n  \"sidebar\": \"LayoutNotes-module__Eh5KMq__sidebar\",\n});\n"],"names":[],"mappings":"AAAA;AACA;AACA;AACA;AACA"}},
+    {"offset": {"line": 12, "column": 0}, "map": {"version":3,"sources":["file:///Users/kristy/08-zustand/app/notes/filter/layout.tsx"],"sourcesContent":["import React from 'react';\nimport css from './LayoutNotes.module.css';\n\ntype Props = {\n  children: React.ReactNode;\n  sidebar: React.ReactNode;\n};\n\nexport default function NotesLayout({ children, sidebar }: Props) {\n  return (\n    <section className={css.container}>\n      <aside className={css.sidebar}>{sidebar}</aside>\n      <div className={css.notesWrapper}>\n        {children}\n      </div>\n    </section>\n  );\n}\n"],"names":[],"mappings":";;;;;AACA;;;AAOe,SAAS,YAAY,EAAE,QAAQ,EAAE,OAAO,EAAS;IAC9D,qBACE,8OAAC;QAAQ,WAAW,4JAAG,CAAC,SAAS;;0BAC/B,8OAAC;gBAAM,WAAW,4JAAG,CAAC,OAAO;0BAAG;;;;;;0BAChC,8OAAC;gBAAI,WAAW,4JAAG,CAAC,YAAY;0BAC7B;;;;;;;;;;;;AAIT"}}]
+}
