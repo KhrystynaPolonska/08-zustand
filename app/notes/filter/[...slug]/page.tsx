@@ -4,23 +4,27 @@ import {
   dehydrate,
 } from '@tanstack/react-query';
 
-import { getNotes } from '@/lib/api';
+import { fetchNotes } from '@/lib/api';
 import type { NoteTag } from '@/types/note';
 import NotesClient from './Notes.client';
 
 import type { Metadata } from 'next';
 
+//===========================================================================
+
 const PER_PAGE = 12;
-const SITE_URL = 'https://08-zustand-taupe-gamma.vercel.app';
+const SITE_URL = 'https://08-zustand-chi-mauve.vercel.app';
 
 interface NotesByTagPageProps {
-  params: { slug?: string[] };
+  params: Promise<{ slug?: string[] }>;
 }
+
+//===========================================================================
 
 export async function generateMetadata({
   params,
 }: NotesByTagPageProps): Promise<Metadata> {
-  const slug = params.slug;
+  const { slug } = await params;
   const maybe = slug?.[0];
 
   const tagOrAll =
@@ -38,6 +42,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+
     openGraph: {
       title,
       description,
@@ -53,6 +58,7 @@ export async function generateMetadata({
       ],
       type: 'website',
     },
+
     twitter: {
       card: 'summary_large_image',
       title,
@@ -62,8 +68,10 @@ export async function generateMetadata({
   };
 }
 
-export default async function NotesByTagPage({ params }: NotesByTagPageProps) {
-  const slug = params.slug;
+//===========================================================================
+
+async function NotesByTagPage({ params }: NotesByTagPageProps) {
+  const { slug } = await params;
   const maybeTag = slug?.[0];
 
   const tag =
@@ -72,10 +80,9 @@ export default async function NotesByTagPage({ params }: NotesByTagPageProps) {
       : (decodeURIComponent(maybeTag) as NoteTag);
 
   const queryClient = new QueryClient();
-
   await queryClient.prefetchQuery({
-    queryKey: ['notes', { page: 1, search: '', tag }],
-    queryFn: () => getNotes(1, PER_PAGE, '', tag),
+    queryKey: ['notes', 1, PER_PAGE, '', tag ?? ''],
+    queryFn: () => fetchNotes({ page: 1, perPage: PER_PAGE, search: '', tag }),
   });
 
   return (
@@ -84,3 +91,5 @@ export default async function NotesByTagPage({ params }: NotesByTagPageProps) {
     </HydrationBoundary>
   );
 }
+
+export default NotesByTagPage;

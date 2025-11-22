@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import css from './not-found.module.css';
 
 
-const SITE_URL = 'https://08-zustand-taupe-gamma.vercel.app';
+const SITE_URL = 'https://08-zustand-black-seven.vercel.app';
 
 export const metadata: Metadata = {
   title: '404 — Page not found | NoteHub',

@@ -6,7 +6,7 @@ import css from './CreateNote.module.css';
 
 
 const TAGS: NoteTag[] = ['Todo', 'Work', 'Personal', 'Meeting', 'Shopping'];
-const SITE_URL = 'https://08-zustand-taupe-gamma.vercel.app';
+const SITE_URL = 'https://08-zustand-black-seven.vercel.app';
 
 
 export const metadata: Metadata = {

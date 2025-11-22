@@ -9,7 +9,7 @@ import NoteDetailsClient from './NotePreview.client';
 
 import type { Metadata } from 'next';
 
-const SITE_URL = 'https://08-zustand-taupe-gamma.vercel.app';
+const SITE_URL = 'https://08-zustand-black-seven.vercel.app';
 
 interface PageProps {
   params: Promise<{ id: string }>;
