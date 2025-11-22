@@ -5,8 +5,13 @@ import css from './NoteForm.module.css';
 import { useNoteStore, initialDraft } from '@/lib/store/noteStore';
 import { useRouter } from 'next/navigation';
 import { createNote } from '@/lib/api';
+import type { NoteTag } from '@/types/note';
 
-export default function NoteForm() {
+type NoteFormProps = {
+  tags: NoteTag[];
+};
+
+export default function NoteForm({ tags }: NoteFormProps) {
   const router = useRouter();
 
   const draft = useNoteStore((state) => state.draft);
@@ -22,23 +27,23 @@ export default function NoteForm() {
 
     const updated = { ...form, [name]: value };
     setForm(updated);
-
     setDraft(updated);
   };
 
-  const handleSubmit = async (formData: FormData) => {
-    const title = formData.get('title') as string;
-    const content = formData.get('content') as string;
-    const tag = formData.get('tag') as string;
+const handleSubmit = async (formData: FormData) => {
+  const title = formData.get('title') as string;
+  const content = formData.get('content') as string;
+  const tag = formData.get('tag') as NoteTag;
 
-    await createNote({ title, content, tag });
+  await createNote({ title, content, tag });
 
-    clearDraft(); 
-    router.back(); 
-  };
+  clearDraft();
+  router.back();
+};
+
 
   const handleCancel = () => {
-    router.back(); 
+    router.back();
   };
 
   return (
@@ -81,11 +86,11 @@ export default function NoteForm() {
           value={form.tag}
           onChange={handleChange}
         >
-          <option value="Todo">Todo</option>
-          <option value="Work">Work</option>
-          <option value="Personal">Personal</option>
-          <option value="Meeting">Meeting</option>
-          <option value="Shopping">Shopping</option>
+          {tags.map((tag) => (
+            <option key={tag} value={tag}>
+              {tag}
+            </option>
+          ))}
         </select>
       </div>
 

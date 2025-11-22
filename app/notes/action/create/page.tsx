@@ -1,5 +1,5 @@
 import type { NoteTag } from '@/types/note';
-import { NoteForm } from '@/app/component';
+import NoteForm from '@/components/NoteForm/NoteForm';
 import type { Metadata } from 'next';
 
 import css from './CreateNote.module.css';
