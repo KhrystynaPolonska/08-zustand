@@ -114,7 +114,7 @@ export async function fetchNotes(
   if (q.length >= 2) queryParams.search = q;
   if (tag) queryParams.tag = tag;
 
-  const res: AxiosResponse<RawFetchNotesResponse> = await api.get('/notes', {
+  const res: AxiosResponse<RawFetchNotesResponse> = await axios.get('/notes', {
     params: queryParams,
   });
 

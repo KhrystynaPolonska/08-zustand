@@ -78,3 +78,5 @@ Export fetchNotes doesn't exist in target module
 The export fetchNotes was not found in module [project]/lib/api.ts [app-rsc] (ecmascript).
 Did you mean to import fetchNoteById?
 All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+[00:16:45.217] Server  LOG      ✓ Compiled in 140ms
+[00:18:29.914] Server  LOG      ✓ Compiled in 158ms
