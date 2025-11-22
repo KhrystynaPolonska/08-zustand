@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import css from './not-found.module.css';
 
 
-const SITE_URL = 'https://ссылка на версель';
+const SITE_URL = 'https://08-zustand-taupe-gamma.vercel.app';
 
 export const metadata: Metadata = {
   title: '404 — Page not found | NoteHub',

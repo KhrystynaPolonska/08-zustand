@@ -1,32 +1,37 @@
+'use client';
+
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-import { CreateNoteInput } from '../api/clientApi';
-
-
-interface NoteDraftStore {
-  draft: CreateNoteInput;
-  setDraft: (note: CreateNoteInput) => void;
-  clearDraft: () => void;
-}
-
-const initialDraft: CreateNoteInput = {
+export const initialDraft = {
   title: '',
   content: '',
   tag: 'Todo',
 };
 
-export const useNoteDraftStore = create<NoteDraftStore>()(
+interface DraftState {
+  draft: typeof initialDraft;
+  setDraft: (fields: Partial<typeof initialDraft>) => void;
+  clearDraft: () => void;
+}
+
+export const useNoteStore = create<DraftState>()(
   persist(
-    set => ({
+    (set) => ({
       draft: initialDraft,
-      setDraft: note => set(() => ({ draft: note })),
+
+      setDraft: (fields) =>
+        set((state) => ({
+          draft: {
+            ...state.draft,
+            ...fields,
+          },
+        })),
+
       clearDraft: () => set(() => ({ draft: initialDraft })),
     }),
-
     {
-      name: 'note-draft',
-      partialize: state => ({ draft: state.draft }),
+      name: 'note-draft-storage',
     }
   )
 );

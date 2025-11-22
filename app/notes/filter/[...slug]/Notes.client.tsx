@@ -1,16 +1,14 @@
 'use client';
 
 import Loading from '@/app/loading';
-import Modal from '@/components/Modal/Modal';
-import NoteForm from '@/components/NoteForm/NoteForm';
 import NoteList from '@/components/NoteList/NoteList';
 import Pagination from '@/components/Pagination/Pagination';
 import SearchBox from '@/components/SearchBox/SearchBox';
-import { createNote, getNotes } from '@/lib/api';
-import { Note } from '@/types/note';
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
+import { getNotes } from '@/lib/api';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import toast from 'react-hot-toast';
+import Link from 'next/link';
+import css from './Notes.client.module.css';
 
 type NotesProps = {
   tag?: string;
@@ -27,12 +25,10 @@ function useDebounce<T>(value: T, delay: number): T {
   return debouncedValue;
 }
 
-export default function Notes({ tag }: NotesProps) {
+export default function NotesClient({ tag }: NotesProps) {
   const [search, setSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const debouncedSearch = useDebounce(search, 500);
-  const queryClient = useQueryClient();
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['notes', { page: currentPage, search: debouncedSearch, tag }],
@@ -40,38 +36,25 @@ export default function Notes({ tag }: NotesProps) {
     placeholderData: keepPreviousData,
   });
 
-  const notes: Note[] = data?.notes || [];
+  const notes = data?.notes || [];
   const totalPages = data?.totalPages || 1;
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
-  const handleSearchChange = (value: string) => {
-    setSearch(value);
-    setCurrentPage(1);
-  };
-
-  const handleCreateNote = async (note: Partial<Note>) => {
-    await createNote({
-      title: note.title!,
-      content: note.content!,
-      tag: note.tag!,
-    });
-
-    toast.success('Note created!');
-    queryClient.invalidateQueries({ queryKey: ['notes'], exact: false });
-    setIsModalOpen(false);
-  };
 
   if (isLoading) return <Loading />;
   if (isError) return <p>Error loading notes...</p>;
 
   return (
-    <div>
-      <button onClick={() => setIsModalOpen(true)}>Add New Note</button>
+    <div className={css.toolb}>
+      <Link href="/notes/action/create" className={css.butt}>
+        Create note +
+      </Link>
 
-      <SearchBox value={search} onSearch={handleSearchChange} />
+      <SearchBox
+        value={search}
+        onSearch={(value) => {
+          setSearch(value);
+          setCurrentPage(1);
+        }}
+      />
 
       {notes.length > 0 && <NoteList notes={notes} />}
 
@@ -79,21 +62,8 @@ export default function Notes({ tag }: NotesProps) {
         <Pagination
           pageCount={totalPages}
           currentPage={currentPage}
-          onPageChange={handlePageChange}
+          onPageChange={setCurrentPage}
         />
-      )}
-
-      {/* ---- MODAL WITH FORM (appears only when open) ---- */}
-      {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm
-            onSubmit={async (values) => {
-              await handleCreateNote(values);
-            }}
-            onClose={() => setIsModalOpen(false)}
-            onSuccess={() => {}}
-          />
-        </Modal>
       )}
     </div>
   );

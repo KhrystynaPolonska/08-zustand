@@ -6,7 +6,7 @@ import css from './CreateNote.module.css';
 
 
 const TAGS: NoteTag[] = ['Todo', 'Work', 'Personal', 'Meeting', 'Shopping'];
-const SITE_URL = 'https://ccылка';
+const SITE_URL = 'https://08-zustand-taupe-gamma.vercel.app';
 
 
 export const metadata: Metadata = {
@@ -39,8 +39,6 @@ export const metadata: Metadata = {
     images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
   },
 };
-
-// ================================================================
 
 async function CreateNote() {
   return (

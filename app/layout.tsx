@@ -1,4 +1,3 @@
-тут ссылка на версель
 import type { Metadata } from 'next';
 import { Roboto } from 'next/font/google';
 import { Header, Footer, TanStackProvider } from '@/app/component';
@@ -6,9 +5,7 @@ import { Header, Footer, TanStackProvider } from '@/app/component';
 import './globals.css';
 import 'modern-normalize/modern-normalize.css';
 
-//===========================================================================
-
-const SITE_URL = 'https://тут ссылка на версель';
+const SITE_URL = 'https://08-zustand-taupe-gamma.vercel.app';
 
 const roboto = Roboto({
   subsets: ['latin'],
